@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higgsfield API Connector &amp; MCP Server — Free BYOK AI Game-Making and Anime-Making Agent</title>
+<meta name="description" content="Free, open Higgsfield API connector and MCP server: bring your own API keys and turn any model into a strict AI game-making and anime-making agent, with a Forma + Godot (Lite) or Blender (Pro) pipeline. Higgsfield generation needs your own platform key.">
+<meta name="keywords" content="Higgsfield API connector, Higgsfield MCP server, AI game making agent, AI anime maker, BYOK AI agent, Godot Blender AI pipeline, Higgsfield for Claude, free Higgsfield connector">
+<meta name="author" content="Vihan Giri">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/vihan-giri/higgsfield-game-anime-connector">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Higgsfield Game + Anime Connector">
+<meta property="og:title" content="Higgsfield API Connector &amp; MCP Server — Free BYOK AI Game-Making and Anime-Making Agent">
+<meta property="og:description" content="Bring your own API keys and turn any model into a strict game-making and anime-making specialist. Free connector, strict playbook, Forma + Godot / Blender pipeline, MCP for Claude and every AI agent.">
+<meta property="og:url" content="https://github.com/vihan-giri/higgsfield-game-anime-connector">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Higgsfield API Connector &amp; MCP Server — Free BYOK AI Game-Making and Anime-Making Agent">
+<meta name="twitter:description" content="Free connector, your own API keys, strict game/anime playbook, Godot + Blender pipeline, MCP for Claude and every AI agent. Higgsfield generation needs your own platform key.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Higgsfield Game + Anime Connector",
+  "alternateName": "Higgsfield API Connector and MCP Server",
+  "description": "Free, open, bring-your-own-keys (BYOK) Higgsfield API connector and MCP server that turns any API model into a strict AI game-making and anime-making agent, with a Forma + Godot (Lite) or Blender (Pro) pipeline. The connector is free; Higgsfield generation itself requires the user's own Higgsfield platform key and credits.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, Android",
+  "url": "https://github.com/vihan-giri/higgsfield-game-anime-connector",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Vihan Giri",
+    "url": "https://github.com/vihan-giri"
+  },
+  "featureList": [
+    "BYOK: one or many API keys, model-list check and capability routing",
+    "Strict game-making and anime-making playbook, chunked by model capability",
+    "Higgsfield operation from a reverse-engineered 38-model catalog",
+    "MCP server and skill for Claude and other AI agents",
+    "Lite edition: Forma plus Godot; Pro desktop edition: full Blender",
+    "Anti-fake rule: tasks ticked only after verified completion"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0b0e17; --surface:#131828; --surface-2:#1a2138; --text:#eef1f8;
+    --muted:#a7b0c4; --accent:#7c6cff; --accent-2:#38d6c4; --border:#262f4d;
+    --warn-bg:#221c10; --warn-border:#6b5518; --warn-text:#f2d492;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65; font-size:17px;
+  }
+  a{color:var(--accent-2)}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px}
+  header.site-header{
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,#141b31 0%,var(--bg) 100%);
+  }
+  nav{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; padding:16px 0}
+  nav .brand{font-weight:700; color:var(--text); text-decoration:none; margin-right:auto}
+  nav a{color:var(--muted); text-decoration:none; font-size:15px}
+  nav a:hover{color:var(--text)}
+  .hero{padding:56px 0 44px; text-align:center}
+  .hero .kicker{
+    display:inline-block; padding:4px 14px; border:1px solid var(--border);
+    border-radius:999px; color:var(--accent-2); font-size:14px; margin:0 0 18px;
+    background:var(--surface);
+  }
+  h1{font-size:clamp(30px,5.4vw,50px); line-height:1.15; margin:0 0 18px}
+  h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lede{max-width:760px; margin:0 auto 26px; color:var(--muted); font-size:19px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; justify-content:center}
+  .btn{
+    display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700;
+    text-decoration:none; border:1px solid var(--border);
+  }
+  .btn-primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .btn-primary:hover{background:#6a58f5; text-decoration:none}
+  .btn-ghost{background:var(--surface); color:var(--text)}
+  .btn-ghost:hover{background:var(--surface-2); text-decoration:none}
+  .hero .note{margin:18px auto 0; max-width:680px; color:var(--muted); font-size:15px}
+  main section{padding:44px 0 8px}
+  h2{font-size:clamp(24px,3.6vw,34px); line-height:1.25; margin:0 0 14px}
+  h3{font-size:20px; margin:0 0 8px}
+  section > p, .section-lede{color:var(--muted); max-width:800px}
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px; margin:24px 0 8px;
+  }
+  .card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:16px; padding:22px;
+  }
+  .card p{color:var(--muted); margin:0}
+  .card .tag{color:var(--accent-2); font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:0 0 8px}
+  table{
+    width:100%; border-collapse:collapse; margin:24px 0 8px;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    overflow:hidden; display:block; overflow-x:auto;
+  }
+  caption{text-align:left; color:var(--muted); padding:0 0 10px; font-size:15px}
+  th,td{padding:13px 16px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top}
+  thead th{background:var(--surface-2)}
+  tbody th{color:var(--muted); font-weight:600; white-space:nowrap}
+  ol.steps{counter-reset:step; list-style:none; padding:0; margin:24px 0 8px; display:grid; gap:16px}
+  ol.steps li{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:20px 22px 20px 74px; position:relative; color:var(--muted);
+  }
+  ol.steps li strong{color:var(--text)}
+  ol.steps li::before{
+    counter-increment:step; content:counter(step);
+    position:absolute; left:20px; top:18px; width:36px; height:36px;
+    border-radius:50%; background:var(--accent); color:#fff; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .limits{
+    background:var(--warn-bg); border:1px solid var(--warn-border);
+    border-radius:16px; padding:24px; margin:24px 0 8px;
+  }
+  .limits h2{color:var(--warn-text)}
+  .limits li{color:#e8dcc0; margin-bottom:8px}
+  .limits ul{margin:0; padding-left:22px}
+  details{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:16px 20px; margin:0 0 12px;
+  }
+  summary{cursor:pointer; font-weight:700}
+  details p{color:var(--muted); margin:10px 0 4px}
+  .final-cta{
+    text-align:center; background:var(--surface); border:1px solid var(--border);
+    border-radius:20px; padding:40px 24px; margin:44px 0;
+  }
+  .final-cta p{color:var(--muted); max-width:640px; margin:0 auto 24px}
+  footer{
+    border-top:1px solid var(--border); margin-top:24px; padding:28px 0 40px;
+    color:var(--muted); font-size:15px; text-align:center;
+  }
+  @media (max-width:560px){
+    .hero{padding:40px 0 32px}
+    ol.steps li{padding-left:66px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="https://github.com/vihan-giri/higgsfield-game-anime-connector">Higgsfield Game + Anime Connector</a>
+      <a href="#features">Features</a>
+      <a href="#editions">Lite vs Pro</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#honest-limits">Honest limits</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/vihan-giri/higgsfield-game-anime-connector">GitHub repo</a>
+    </nav>
+    <div class="hero">
+      <p class="kicker">Free connector &middot; Bring your own API keys &middot; Open source</p>
+      <h1>The free <span class="grad">Higgsfield API connector</span> and MCP server for AI game making and anime making</h1>
+      <p class="lede">
+        Connect your own API key — one, or many — and this connector strictly
+        trains and guides that model with a large game-and-anime playbook:
+        how Higgsfield video generation works, which model fits which shot,
+        how 3D characters are built, and how assets export into Godot.
+        It does exactly two things: <strong>game-making and anime-making</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/vihan-giri/higgsfield-game-anime-connector">Get it on GitHub</a>
+        <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+      </div>
+      <p class="note">
+        The connector, playbook and MCP package are free. Higgsfield
+        generation itself still needs your own Higgsfield platform key and
+        credits — there is no paywall bypass. Windows and Android downloads
+        are coming; the source, catalog and playbook are on GitHub now.
+      </p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="features" aria-labelledby="features-heading">
+    <h2 id="features-heading">Features: a BYOK AI agent that only makes games and anime</h2>
+    <p class="section-lede">
+      Most AI models guess when asked for a game cutscene or an anime scene:
+      wrong Higgsfield model, wrong settings, broken character consistency,
+      no path from a generated clip to a playable game. This connector fixes
+      that with structure, not hype.
+    </p>
+    <div class="grid">
+      <article class="card">
+        <p class="tag">BYOK AI agent</p>
+        <h3>Bring your own keys — one, or many</h3>
+        <p>Add a single API key or a whole collection. The connector checks
+        each key&rsquo;s model list, learns what each model is good at, and
+        routes every job to the model best suited for it: a strong model
+        directs, a fast model drafts, a cheap model checks. Your keys stay
+        yours, in secure storage — never in the repo, chat or logs.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Strict playbook training</p>
+        <h3>A rulebook loaded before every job</h3>
+        <p>Whatever model your key gives you, the connector loads its strict
+        playbook first: games and anime only, follow the pipeline, verify
+        before claiming done. The playbook is chunked by model capability,
+        so a small model gets the essential rules and a large model gets
+        the deep chapters.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Higgsfield, operated properly</p>
+        <h3>38 Higgsfield models, mapped for real</h3>
+        <p>A reverse-engineered catalog of 38 Higgsfield image and video
+        models with their real settings and media roles, plus the full
+        generation lifecycle: submit, polling, uploads and failure
+        handling — including quirks like the model that silently drops its
+        start frame, which the playbook blocks with a warning.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Higgsfield MCP server</p>
+        <h3>Add it to Claude and every AI agent</h3>
+        <p>The connector is also an MCP server plus skill. Add it to Claude,
+        Codex, Antigravity, Kilo or any MCP-capable agent and that agent
+        becomes a game/anime specialist with the same playbook and tools.
+        Agents without MCP support can still use the playbook as
+        instructions.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Godot + Blender AI pipeline</p>
+        <h3>From generated clip to playable game</h3>
+        <p>Higgsfield makes images and video, not 3D meshes — so the
+        pipeline is honest about that: concept and cutscene from
+        Higgsfield, 3D characters and props in Forma or Blender, export
+        into Godot (Unity and Unreal are optional add-ons), each step
+        verified with a real artifact.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Anti-fake rule</p>
+        <h3>No simulated work, ever</h3>
+        <p>A task is ticked only after verified completion, with proof: a
+        file, a screenshot, a status, a log. If something cannot be done,
+        the connector says so plainly and gives the workable alternative.
+        Dry-run mode lets you check the whole flow before spending a
+        single credit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="editions" aria-labelledby="editions-heading">
+    <h2 id="editions-heading">Editions: Lite (Forma + Godot) and Pro desktop (Blender)</h2>
+    <p class="section-lede">
+      Both editions share the same connector core, playbook, catalog and MCP
+      surface. The difference is packaging, not a feature paywall —
+      everything the connector itself does is free in both.
+    </p>
+    <table>
+      <caption>Lite vs Pro desktop edition comparison</caption>
+      <thead>
+        <tr><th scope="col"> </th><th scope="col">Lite</th><th scope="col">Pro desktop</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">3D modeling</th><td>Forma, the ~1.7&nbsp;MB headless modeling engine</td><td>Full Blender preinstalled</td></tr>
+        <tr><th scope="row">Game engine</th><td>Latest Godot preinstalled</td><td>Latest Godot preinstalled</td></tr>
+        <tr><th scope="row">Unity / Unreal</th><td>Optional add-on</td><td>Optional add-on</td></tr>
+        <tr><th scope="row">Higgsfield studio</th><td>Included</td><td>Included</td></tr>
+        <tr><th scope="row">Playbook + MCP</th><td>Included</td><td>Included</td></tr>
+        <tr><th scope="row">Best for</th><td>Phone, light laptops, props and parts</td><td>Characters, sculpting, animation</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="how-it-works" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works: the AI game-making and anime-making pipeline</h2>
+    <ol class="steps">
+      <li><strong>Get the connector.</strong> Star and clone the
+        <a href="https://github.com/vihan-giri/higgsfield-game-anime-connector">GitHub repository</a>
+        today; Windows app and Android APK downloads are coming to GitHub
+        Releases. Or add the MCP server and skill to the AI agent you
+        already use.</li>
+      <li><strong>Add your keys.</strong> One API key or many. The connector
+        checks the model list for each key and records what every model can
+        actually do. A saved key is shown as saved, not verified, until a
+        real check succeeds.</li>
+      <li><strong>Training loads.</strong> The strict game/anime playbook is
+        assembled for each model&rsquo;s capability tier, with isolated
+        per-project memory: characters, reference sheets, shot list.</li>
+      <li><strong>Build, with proof.</strong> Describe the game or anime
+        scene. The connector plans the shots, picks Higgsfield models and
+        settings, estimates cost before spending, generates, builds 3D
+        assets in Forma or Blender, and exports into Godot — verifying
+        each step. Start in dry-run mode to see the whole plan first.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="limits-heading">
+    <div class="limits" id="honest-limits">
+      <h2 id="limits-heading">Honest limits</h2>
+      <ul>
+        <li>The <strong>connector is free</strong>. Higgsfield
+          <strong>generation itself</strong> still needs a Higgsfield
+          platform key and credits. There is no paywall bypass, and this
+          project does not change Higgsfield&rsquo;s server code.</li>
+        <li>An API model&rsquo;s parameters and memory <strong>cannot be
+          erased</strong> through its key. The playbook, tools and isolated
+          project memory loaded at start give the same focused-specialist
+          effect without touching the model&rsquo;s weights.</li>
+        <li>Forma is headless modeling only — no sculpting, animation or
+          rendering. Real characters use the Blender pipeline in the Pro
+          edition.</li>
+        <li>Full Blender is about 1.3&nbsp;GB and desktop-only; that is why
+          the Lite edition exists.</li>
+        <li>Windows and Android downloads are <strong>not released
+          yet</strong>. Anything claiming to be an official APK or EXE
+          download today is not from this project — get the source from
+          the GitHub repository.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+
+    <details>
+      <summary>Is the Higgsfield connector really free?</summary>
+      <p>Yes — the connector, playbook, model catalog and MCP package are
+      free and open. What is not free is Higgsfield generation itself:
+      that runs on your own Higgsfield platform key and credits, and any
+      paid LLM API key you choose to add. Free-tier LLM keys are supported.</p>
+    </details>
+
+    <details>
+      <summary>What is a BYOK AI agent?</summary>
+      <p>BYOK means &ldquo;bring your own keys&rdquo;. Instead of paying this
+      project for model access, you add your own API keys — one or many —
+      and the connector checks each key&rsquo;s model list and routes jobs
+      to the best-suited model. Your keys stay in secure storage on your
+      device and are never shared.</p>
+    </details>
+
+    <details>
+      <summary>Can I add Higgsfield to Claude with this?</summary>
+      <p>That is exactly what the Higgsfield MCP server packaging is for:
+      add the MCP server and skill to Claude — or Codex, Antigravity, Kilo
+      or any MCP-capable agent — and the agent gains the playbook and the
+      Higgsfield, Forma, Godot and Blender tools. Agents without MCP
+      support can still follow the playbook as instructions.</p>
+    </details>
+
+    <details>
+      <summary>Can it make a whole game or anime by itself?</summary>
+      <p>It is an AI game-making and anime-making agent, not a magic
+      button. It plans shots, operates Higgsfield with the right models
+      and settings, builds 3D assets through the Forma/Blender to Godot
+      pipeline, and verifies each step with proof. Artistic quality still
+      needs human eyes, and the connector says so instead of faking
+      progress.</p>
+    </details>
+
+    <details>
+      <summary>Where do I download the Windows app or Android APK?</summary>
+      <p>They are coming to GitHub Releases and are not released yet. Until
+      then, the source code, 38-model catalog, playbook and documentation
+      live in the
+      <a href="https://github.com/vihan-giri/higgsfield-game-anime-connector">GitHub repository</a> —
+      that is the only official source.</p>
+    </details>
+  </section>
+
+  <section class="final-cta" aria-labelledby="cta-heading">
+    <h2 id="cta-heading">Your keys. Your game. Your anime.</h2>
+    <p>Read the reverse-engineering map, browse the 38-model catalog, and
+    follow the build in the open. Star the repo to get notified when the
+    Windows and Android downloads land.</p>
+    <a class="btn btn-primary" href="https://github.com/vihan-giri/higgsfield-game-anime-connector">Open the GitHub repository</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Higgsfield Game + Anime Connector — a free, open BYOK Higgsfield API
+    connector and MCP server by
+    <a href="https://github.com/vihan-giri">Vihan Giri</a>.
+    Not affiliated with Higgsfield. Generation requires your own Higgsfield
+    platform key.</p>
+  </div>
+</footer>
+
+</body>
+</html>
