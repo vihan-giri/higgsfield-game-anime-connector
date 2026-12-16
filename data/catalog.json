@@ -1,0 +1,1523 @@
+{
+  "_meta": {
+    "source": "~/workspace/projects/open-higgsfield/src/generation/catalog/ (MODELS in index.ts) + src/generation/to-platform.ts for custom-mapped platform paths",
+    "extraction_method": "Compiled catalog TypeScript with the repo's own tsc (node_modules/.bin/tsc src/generation/catalog/index.ts --module commonjs) to /tmp and serialized the live MODELS array; platform_paths for the 14 custom-mapped models (Soul x2, Kling 3 x6, Seedance x6) transcribed verbatim from to-platform.ts MAP/prefixes. No fields invented: id/name/kind/settings/media_roles are exactly ModelEntry id/label/surface/settings/roles.",
+    "extracted_at": "2026-12-16T09:26:16.537Z",
+    "model_count": 38,
+    "image_count": 8,
+    "video_count": 30,
+    "media_role_meaning": {
+      "start": "start frame image",
+      "end": "end frame image",
+      "reference": "reference image",
+      "video": "input video clip",
+      "audio": "input audio track"
+    },
+    "notes": [
+      "media_roles values are per-role caps (max items); empty {} = prompt-only in this catalog.",
+      "settings values are allow-lists/defaults enforced server-side by parseSettings (catalog/parse-settings.ts): unknown keys dropped, invalid enum/range throws.",
+      "platform_paths keys (text/image/firstLast/reference) are submit-path variants chosen by attached media; actual POST is {HF_API_BASE_URL}/{path}.",
+      "LTX 2.5 Fast/Pro: t2v() only derives an image path when the path ends in /text-to-video; theirs end in /fast and /pro, so catalog carries text path only despite start:1 role — start frame would be dropped by mapByPaths text branch (image_urls only from reference role). Recorded as-is from source."
+    ]
+  },
+  "models": [
+    {
+      "id": "soul-2",
+      "name": "Soul 2",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "9:16",
+            "16:9",
+            "4:3",
+            "3:4",
+            "1:1",
+            "2:3",
+            "3:2"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "batchSize": {
+          "type": "enum",
+          "values": [
+            "1",
+            "4"
+          ],
+          "default": "1"
+        },
+        "enhancePrompt": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "media_roles": {},
+      "platform_paths": {
+        "text": "higgsfield-ai/soul/v2/standard"
+      },
+      "mapper": "mapSoul (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "soul-cinema",
+      "name": "Soul Cinema",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "9:16",
+            "16:9",
+            "4:3",
+            "3:4",
+            "1:1",
+            "2:3",
+            "3:2"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "batchSize": {
+          "type": "enum",
+          "values": [
+            "1",
+            "4"
+          ],
+          "default": "1"
+        },
+        "enhancePrompt": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "media_roles": {},
+      "platform_paths": {
+        "text": "higgsfield-ai/soul/cinema"
+      },
+      "mapper": "mapSoul (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "seedance-2.5",
+      "name": "Seedance 2.5",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 30,
+          "default": 5
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "generateAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "outputFormat": {
+          "type": "enum",
+          "values": [
+            "mp4",
+            "mov"
+          ],
+          "default": "mp4"
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1,
+        "reference": 30,
+        "video": 10,
+        "audio": 10
+      },
+      "platform_paths": {
+        "text": "bytedance/seedance-2.5/text-to-video",
+        "image": "bytedance/seedance-2.5/image-to-video",
+        "reference": "bytedance/seedance-2.5/reference-to-video"
+      },
+      "mapper": "mapSeedance (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "seedance-2.5-edit",
+      "name": "Seedance 2.5 Edit",
+      "kind": "video",
+      "settings": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "generateAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "outputFormat": {
+          "type": "enum",
+          "values": [
+            "mp4",
+            "mov"
+          ],
+          "default": "mp4"
+        }
+      },
+      "media_roles": {
+        "video": 1,
+        "reference": 30,
+        "audio": 10
+      },
+      "platform_paths": {
+        "reference": "bytedance/seedance-2.5/video-edit"
+      },
+      "mapper": "mapSeedanceSource (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "seedance-2.5-extend",
+      "name": "Seedance 2.5 Extend",
+      "kind": "video",
+      "settings": {
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 30,
+          "default": 5
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "generateAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "outputFormat": {
+          "type": "enum",
+          "values": [
+            "mp4",
+            "mov"
+          ],
+          "default": "mp4"
+        }
+      },
+      "media_roles": {
+        "video": 1,
+        "reference": 30,
+        "audio": 10
+      },
+      "platform_paths": {
+        "reference": "bytedance/seedance-2.5/video-extend"
+      },
+      "mapper": "mapSeedanceSource (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "seedance-2",
+      "name": "Seedance 2.0",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 15,
+          "default": 5
+        },
+        "generateAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p"
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1,
+        "reference": 9,
+        "video": 3,
+        "audio": 3
+      },
+      "platform_paths": {
+        "text": "bytedance/seedance-2.0/text-to-video",
+        "image": "bytedance/seedance-2.0/image-to-video",
+        "reference": "bytedance/seedance-2.0/reference-to-video"
+      },
+      "mapper": "mapSeedance (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "seedance-2-fast",
+      "name": "Seedance 2.0 Fast",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 15,
+          "default": 5
+        },
+        "generateAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1,
+        "reference": 9,
+        "video": 3,
+        "audio": 3
+      },
+      "platform_paths": {
+        "text": "bytedance/seedance-2.0/fast/text-to-video",
+        "image": "bytedance/seedance-2.0/fast/image-to-video",
+        "reference": "bytedance/seedance-2.0/fast/reference-to-video"
+      },
+      "mapper": "mapSeedance (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "seedance-2-mini",
+      "name": "Seedance 2.0 Mini",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 15,
+          "default": 5
+        },
+        "generateAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1,
+        "reference": 9,
+        "video": 3,
+        "audio": 3
+      },
+      "platform_paths": {
+        "text": "bytedance/seedance-2.0/mini/text-to-video",
+        "image": "bytedance/seedance-2.0/mini/image-to-video",
+        "reference": "bytedance/seedance-2.0/mini/reference-to-video"
+      },
+      "mapper": "mapSeedance (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-3-turbo",
+      "name": "Kling 3.0 Turbo",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 3,
+          "max": 15,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "kling-video/v3.0-turbo/text-to-video",
+        "image": "kling-video/v3.0-turbo/image-to-video"
+      },
+      "mapper": "mapKlingTurbo (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-3-std",
+      "name": "Kling 3.0 Standard",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 3,
+          "max": 15,
+          "default": 5
+        },
+        "sound": {
+          "type": "boolean",
+          "default": true
+        },
+        "cfgScale": {
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "step": 0.01
+        },
+        "multiShots": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1
+      },
+      "platform_paths": {
+        "text": "kling-video/v3.0/std/text-to-video",
+        "image": "kling-video/v3.0/std/image-to-video"
+      },
+      "mapper": "mapKling3 (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-3-pro",
+      "name": "Kling 3.0 Pro",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 3,
+          "max": 15,
+          "default": 5
+        },
+        "sound": {
+          "type": "boolean",
+          "default": true
+        },
+        "cfgScale": {
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "step": 0.01
+        },
+        "multiShots": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1
+      },
+      "platform_paths": {
+        "text": "kling-video/v3.0/pro/text-to-video",
+        "image": "kling-video/v3.0/pro/image-to-video"
+      },
+      "mapper": "mapKling3 (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-3-4k",
+      "name": "Kling 3.0 4K",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "type": "range",
+          "min": 3,
+          "max": 15,
+          "default": 5
+        },
+        "sound": {
+          "type": "boolean",
+          "default": true
+        },
+        "cfgScale": {
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "step": 0.01
+        },
+        "multiShots": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1
+      },
+      "platform_paths": {
+        "text": "kling-video/v3.0/4k/text-to-video",
+        "image": "kling-video/v3.0/4k/image-to-video"
+      },
+      "mapper": "mapKling3 (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-3-motion-std",
+      "name": "Kling 3.0 Motion Control",
+      "kind": "video",
+      "settings": {
+        "keepOriginalSound": {
+          "type": "boolean",
+          "default": true
+        },
+        "characterOrientation": {
+          "type": "enum",
+          "values": [
+            "video",
+            "image"
+          ],
+          "default": "video"
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "video": 1
+      },
+      "platform_paths": {
+        "reference": "kling-video/v3/motion-control/std"
+      },
+      "mapper": "mapKlingMotion (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-3-motion-pro",
+      "name": "Kling 3.0 Motion Control Pro",
+      "kind": "video",
+      "settings": {
+        "keepOriginalSound": {
+          "type": "boolean",
+          "default": true
+        },
+        "characterOrientation": {
+          "type": "enum",
+          "values": [
+            "video",
+            "image"
+          ],
+          "default": "video"
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "video": 1
+      },
+      "platform_paths": {
+        "reference": "kling-video/v3/motion-control/pro"
+      },
+      "mapper": "mapKlingMotion (custom, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "flux-2",
+      "name": "Flux 2",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        }
+      },
+      "media_roles": {
+        "reference": 8
+      },
+      "platform_paths": {
+        "text": "flux-2-pro"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "grok-imagine-2",
+      "name": "Grok Imagine 2.0",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        }
+      },
+      "media_roles": {
+        "reference": 8
+      },
+      "platform_paths": {
+        "text": "xai/grok-imagine-image-2.0"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "ideogram-4",
+      "name": "Ideogram 4.0",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        }
+      },
+      "media_roles": {
+        "reference": 8
+      },
+      "platform_paths": {
+        "text": "ideogram/v4.0"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "recraft-4.1",
+      "name": "Recraft 4.1",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        }
+      },
+      "media_roles": {
+        "reference": 8
+      },
+      "platform_paths": {
+        "text": "recraft/v4.1/text-to-image"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "qwen-image-3",
+      "name": "Qwen Image 3",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        }
+      },
+      "media_roles": {
+        "reference": 8
+      },
+      "platform_paths": {
+        "text": "alibaba/qwen-image-3/text-to-image"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "z-image-turbo",
+      "name": "Z-Image Turbo",
+      "kind": "image",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        }
+      },
+      "media_roles": {
+        "reference": 8
+      },
+      "platform_paths": {
+        "text": "z-image/turbo"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "wan-3",
+      "name": "Wan 3.0",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "alibaba/wan-3.0/text-to-video",
+        "image": "alibaba/wan-3.0/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "wan-3-prime",
+      "name": "Wan 3.0 Prime",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "alibaba/wan-3.0-prime/text-to-video",
+        "image": "alibaba/wan-3.0-prime/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "wan-2.7",
+      "name": "Wan 2.7",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "wan/v2.7/text-to-video",
+        "image": "wan/v2.7/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "wan-2.6",
+      "name": "Wan 2.6",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "wan/v2.6/text-to-video",
+        "image": "wan/v2.6/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "flux-3",
+      "name": "Flux 3",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "blackforestlabs/flux-3/text-to-video",
+        "image": "blackforestlabs/flux-3/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "minimax-h3",
+      "name": "MiniMax H3",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "minimax/h3/text-to-video",
+        "image": "minimax/h3/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "minimax-hailuo-2.3",
+      "name": "MiniMax Hailuo 2.3",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "minimax/hailuo-2.3/standard/text-to-video",
+        "image": "minimax/hailuo-2.3/standard/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "happy-horse-1",
+      "name": "Happy Horse 1.0",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "alibaba/happy-horse/text-to-video",
+        "image": "alibaba/happy-horse/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "happy-horse-1.1",
+      "name": "Happy Horse 1.1",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "alibaba/happy-horse/v1.1/text-to-video",
+        "image": "alibaba/happy-horse/v1.1/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-2.6",
+      "name": "Kling 2.6",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "kling-video/v2.6/pro/text-to-video",
+        "image": "kling-video/v2.6/pro/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-2.5",
+      "name": "Kling 2.5",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "image": "kling-video/v2.5-turbo/standard/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-o3",
+      "name": "Kling O3",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1
+      },
+      "platform_paths": {
+        "firstLast": "kling-video/o3/first-last-frame"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "kling-o1",
+      "name": "Kling O1 (Omni)",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1,
+        "end": 1
+      },
+      "platform_paths": {
+        "firstLast": "kling-video/omni/first-last-frame"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "ltx-2.5-fast",
+      "name": "LTX 2.5 Fast",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "lightricks/ltx-2.5/text-to-video/fast"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "ltx-2.5-pro",
+      "name": "LTX 2.5 Pro",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "lightricks/ltx-2.5/text-to-video/pro"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "grok-imagine-video-1.5",
+      "name": "Grok Imagine Video 1.5",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "reference": 8,
+        "video": 3
+      },
+      "platform_paths": {
+        "reference": "xai/grok-imagine-video/v1.5/reference-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "pixverse-6",
+      "name": "PixVerse 6",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "text": "pixverse/v6/text-to-video",
+        "image": "pixverse/v6/image-to-video"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    },
+    {
+      "id": "dop",
+      "name": "DoP",
+      "kind": "video",
+      "settings": {
+        "aspectRatio": {
+          "type": "enum",
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "default": 5
+        }
+      },
+      "media_roles": {
+        "start": 1
+      },
+      "platform_paths": {
+        "image": "higgsfield-ai/dop/lite"
+      },
+      "mapper": "mapByPaths (shared, src/generation/to-platform.ts)"
+    }
+  ]
+}
