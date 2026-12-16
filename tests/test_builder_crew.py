@@ -124,7 +124,7 @@ class TestModelRouter(unittest.TestCase):
             self.assertTrue(result[role]["missing_by_model"])
 
     def test_secret_fields_rejected(self):
-        bad = [dict(router.sample_models()[0], api_key="should-never-be-here")]
+        bad = [dict(router.sample_models()[0], api_key="fake")]
         with self.assertRaises(ValueError):
             router.route_models(bad)
 
