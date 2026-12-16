@@ -1,0 +1,6 @@
+// For a future Gradle build. The verified build today is build-apk.sh
+// (manual aapt2/javac/d8/zipalign/apksigner, no Gradle download needed).
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath "com.android.tools.build:gradle:8.5.2" }
+}
