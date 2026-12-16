@@ -1,0 +1,12 @@
+apply plugin: "com.android.application"
+android {
+    namespace "com.vihan.higgsfieldconnector"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.vihan.higgsfieldconnector"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0"
+    }
+}
