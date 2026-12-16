@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higgsfield Connector — Game + Anime only</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 Higgsfield Connector</h1>
+  <p class="tag">Free connector · your own API keys · <strong>game-making and
+  anime-making only</strong> — nothing else.</p>
+  <p id="status" class="status">Loading catalog…</p>
+</header>
+
+<section class="card warn">
+  <h2>Scope guard</h2>
+  <p>This connector does exactly two things: <strong>games</strong> and
+  <strong>anime</strong>. Essays, marketing, unrelated code or general chat
+  tasks are refused and redirected: “This connector only does game + anime.
+  Give me a game or anime task.”</p>
+  <p><strong>Anti-fake:</strong> dry-run validates a request, it never
+  generates. Nothing is submitted and no credits are spent from this page.
+  Real generation needs your own Higgsfield platform <code>id:secret</code>
+  key + prepaid balance — there is no paywall bypass.</p>
+</section>
+
+<section class="card">
+  <h2>🔑 Your keys — metadata only</h2>
+  <p class="warn-text">⚠️ Never paste a real API key into this page, a file,
+  chat, or the repo. Register only metadata here; keep the real key in OS
+  secure storage (Windows Credential Manager / Android Keystore) or an
+  environment variable you control. “Key saved” is not “key verified”.</p>
+  <form id="key-form">
+    <label>Provider <input name="provider" placeholder="higgsfield / gemini / openai" required></label>
+    <label>Label <input name="label" placeholder="my main key" required></label>
+    <label>Env-var reference <input name="env_ref" placeholder="HIGGSFIELD_API_KEY"></label>
+    <label>Purpose
+      <select name="purpose"><option>llm</option><option>higgsfield</option><option>engine</option></select>
+    </label>
+    <button type="submit">Register metadata</button>
+  </form>
+  <ul id="key-list"></ul>
+  <pre id="key-result" class="result"></pre>
+</section>
+
+<section class="card">
+  <h2>🎥 Model catalog <span id="catalog-count"></span></h2>
+  <label>Filter
+    <select id="kind-filter"><option value="">all</option><option>image</option><option>video</option></select>
+    <input id="model-search" type="search" placeholder="search models…">
+  </label>
+  <div id="model-list" class="models"></div>
+</section>
+
+<section class="card">
+  <h2>🧪 Higgsfield dry-run request builder</h2>
+  <p>Validates model, settings allow-list and media caps against the real
+  catalog. Submits nothing.</p>
+  <form id="dry-form">
+    <label>Scope
+      <select name="scope"><option>game</option><option>anime</option></select>
+    </label>
+    <label>Model <select name="model_id" id="dry-model"></select></label>
+    <label>Prompt <textarea name="prompt" rows="3"
+      placeholder="game cutscene: hero enters neon harbor at dawn…"></textarea></label>
+    <div id="dry-settings"></div>
+    <div id="dry-media"></div>
+    <button type="submit">Validate (dry-run)</button>
+  </form>
+  <pre id="dry-result" class="result"></pre>
+</section>
+
+<section class="card">
+  <h2>📖 Playbook chapters</h2>
+  <div id="chapter-list"></div>
+  <pre id="chapter-view" class="result chapter"></pre>
+</section>
+
+<section class="card">
+  <h2>📦 Lite vs Pro</h2>
+  <table>
+    <tr><th></th><th>Lite</th><th>Pro desktop</th></tr>
+    <tr><td>Platforms</td><td>Windows + Android APK</td><td>Windows desktop</td></tr>
+    <tr><td>3D modeling</td><td>Forma (~1.7 MB, headless: blockout/mesh/export — no sculpt, animation or render)</td>
+        <td>Full Blender preinstalled (~1.3 GB)</td></tr>
+    <tr><td>Engine</td><td>Latest Godot</td><td>Latest Godot; Unity/Unreal optional</td></tr>
+    <tr><td>Connector, playbook, MCP</td><td colspan="2">Same in both — free, no feature paywall</td></tr>
+  </table>
+</section>
+
+<footer><p>Local-first · GitHub-distributed · your keys stay yours ·
+Higgsfield makes images/video, not 3D meshes — 3D truth lives in
+Forma/Blender/Godot artifacts.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
