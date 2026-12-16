@@ -7,17 +7,17 @@
 **Free connector · Bring your own API keys · Strict playbook training ·
 Forma + Godot + Blender pipeline · MCP for Claude and every AI agent**
 
-[![Status](https://img.shields.io/badge/status-Stage%201%20complete-brightgreen)](#-status)
-[![Models mapped](https://img.shields.io/badge/Higgsfield%20models%20mapped-38-blue)](#-what-the-reverse-engineering-found)
-[![Playbook](https://img.shields.io/badge/playbook-6%20chapters-purple)](#-the-playbook)
-[![Tests](https://img.shields.io/badge/builder%20crew%20tests-25%20passing-success)](#-repository-structure)
-[![Cost](https://img.shields.io/badge/connector%20cost-free-orange)](#-honest-limits)
+[![Higgsfield Game and Anime Connector status: Stages 1-4 built, dry-run verified](https://img.shields.io/badge/status-Stages%201--4%20built-brightgreen)](#-status)
+[![38 Higgsfield AI video and image models mapped in the connector catalog](https://img.shields.io/badge/Higgsfield%20models%20mapped-38-blue)](#-what-the-reverse-engineering-found)
+[![Strict game-making and anime-making playbook: 6 chapters](https://img.shields.io/badge/playbook-6%20chapters-purple)](#-the-playbook)
+[![Tests: 121 passing](https://img.shields.io/badge/tests-121%20passing-success)](#-repository-structure)
+[![Free BYOK connector cost: the connector is free, Higgsfield generation needs your own platform key](https://img.shields.io/badge/connector%20cost-free-orange)](#-honest-limits)
 
 </div>
 
 ---
 
-## What is this?
+## What is this Higgsfield API connector?
 
 Most AI models do not know how Higgsfield works. Give a model an API key and
 ask it to make a game cutscene or an anime scene, and it guesses: wrong
@@ -46,7 +46,7 @@ control — on Windows, on Android, or inside the AI agent you already use.
 
 ## Key ideas
 
-### 🔑 Bring your own keys — one, or many
+### 🔑 BYOK AI agent: bring your own keys — one, or many
 Add a single API key or a whole collection. The connector checks each key's
 model list, understands what each model is good at, and routes every job to
 the model best suited for it — a strong model directs, a fast model drafts,
@@ -74,7 +74,7 @@ warning instead of letting your shot break.
   character work, sculpting and animation.
 - **Unity / Unreal** — optional add-ons. Godot is the normal engine.
 
-### 🤖 Add it to Claude and every AI agent
+### 🤖 Higgsfield MCP server: add it to Claude and every AI agent
 The connector is also an **MCP server + skill**. Add it to Claude, Codex,
 Antigravity, Kilo, or any MCP-capable agent, and that agent becomes a
 game/anime specialist with the same playbook and tools. Agents without MCP
@@ -85,7 +85,7 @@ No simulated work. A task is ticked only after verified completion, with
 proof. If something cannot be done, the connector says so plainly and gives
 the workable alternative.
 
-## Editions
+## Editions: Lite (Forma + Godot) and Pro desktop (Blender)
 
 | | Lite | Pro desktop |
 |---|---|---|
@@ -96,7 +96,7 @@ the workable alternative.
 | Playbook + MCP | Included | Included |
 | Best for | Phone, light laptops, props & parts | Characters, sculpting, animation |
 
-## How it will work
+## How it will work: the AI game-making and anime-making pipeline
 
 1. **Install** — download the Windows app or Android APK from GitHub
    Releases, or add the MCP server/skill to your AI agent.
@@ -150,16 +150,19 @@ Six chapters, chunked and tier-tagged for capability-based loading:
 
 ```
 ├── README.md                  ← you are here
-├── docs/
-│   ├── BLUEPRINT.md           ← architecture, editions, roadmap
-│   ├── REVERSE-ENGINEERING-MAP.md
-│   ├── CONDITIONS-CHECKLIST.md
-│   └── REA-EVIDENCE.md
+├── connector/                 ← core: keys, router, playbook, dry-run, CLI, MCP server
+├── skill/                     ← SKILL.md + references for Claude / other agents
+├── app/                       ← local web UI (stdlib server, verified live)
+├── android/                   ← WebView APK project + build script
+├── tools/                     ← Forma/Godot/Blender detect + run layer
+├── scripts/                   ← fetch-tools for Lite/Pro bundles
+├── packaging/                 ← Windows/Linux packaging (Windows unverified)
+├── site/                      ← GitHub Pages landing page (SEO)
+├── docs/                      ← blueprint, RE map, bundles, packaging, SEO, final report
 ├── playbook/                  ← the strict training rulebook (6 chapters)
-├── data/
-│   └── catalog.json           ← 38 Higgsfield models, machine-readable
+├── data/catalog.json          ← 38 Higgsfield models, machine-readable
 ├── adk/                       ← internal builder crew (see below)
-└── tests/                     ← 25 tests, all passing
+└── tests/                     ← 121 tests, all passing
 ```
 
 > **Note on `adk/`:** the ADK agents in this repo are the maintainer's
@@ -171,18 +174,27 @@ Six chapters, chunked and tier-tagged for capability-based loading:
 
 **Stage 1 — complete (16 Dec 2026)** ✅
 REA reverse-engineering map, 38-model catalog, conditions checklist with
-free alternatives, blueprint, 6-chapter playbook, internal ADK builder crew
-with 25 passing tests.
+free alternatives, blueprint, 6-chapter playbook, internal ADK builder crew.
 
-**Stage 2 — next** 🔨
-Connector core: key registry, model-list check, capability router, playbook
-loader, Higgsfield client in dry-run mode, then the MCP server + skill
-packaging, verified end to end.
+**Stage 2 — complete** ✅
+Connector core (stdlib-only): metadata-only key registry, provider
+model-list check, capability router, playbook loader, Higgsfield dry-run
+client, strict game+anime scope guard, CLI (`python -m connector`), and an
+MCP server with 34 tools + skill packaging for Claude and other agents
+(see `docs/INSTALL-AGENTS.md`).
 
-**Later** 📦
-Windows app and Android APK on GitHub Releases, Lite/Pro bundles with
-Forma/Godot/Blender preinstalled, catalog refresh to the official 50+
-models.
+**Stage 3 — complete** ✅
+Tool layer verified on Linux: Forma (now Sculta 0.4.7, ~1.7 MB WASM engine,
+real GLB export), Godot 4.8 stable (headless import smoke), Blender 5.3.1
+(headless GLB export, imported into Godot). Lite/Pro bundle manifests and
+fetch scripts in `docs/BUNDLES.md` + `scripts/`. Binaries are fetched, not
+committed.
+
+**Stage 4 — built, release pending** 📦
+Local web UI verified live; Android Lite APK built and signature-verified
+(debug-signed, not yet run on a phone, not yet on GitHub Releases);
+Windows packaging spec/scripts ready but **unverified** (no EXE yet).
+Full evidence: `docs/FINAL-REPORT.md`.
 
 ## Honest limits
 
@@ -202,11 +214,15 @@ models.
 - [x] Conditions checklist + free alternatives
 - [x] Blueprint and playbook seed
 - [x] Public repository with Stage 1 source
-- [ ] Connector core (keys, router, playbook loader)
-- [ ] MCP server + skill for Claude and other agents
-- [ ] Windows app + Android APK releases
-- [ ] Lite (Forma + Godot) and Pro (Blender) bundles
+- [x] Connector core (keys, router, playbook loader)
+- [x] MCP server + skill for Claude and other agents
+- [x] Tool layer verified: Sculta/Forma + Godot 4.8 + Blender 5.3.1
+- [x] Local web UI + Android Lite APK built (debug-signed)
+- [ ] Android APK on GitHub Releases (release keystore + phone test)
+- [ ] Windows EXE build + verification on Windows
+- [ ] Lite/Pro installer bundles
 - [ ] Catalog refresh: 38 → 50+ official models
+- [ ] Real Higgsfield generation test (needs funded platform key)
 
 ## Contributing
 
